@@ -1,20 +1,29 @@
-#include <stdio.h>
+#include<stdio.h>
 
-int factorialRecursive(int n) {
-    if (n == 0 || n == 1)
+// Recursive function definition
+int factorialRecursive(int num)
+{
+    // Base Case: If Number is 0 or 1 then factorial is 1
+    if(num <= 1)
+    {
         return 1;
-    return n * factorialRecursive(n - 1);
+    }
+    
+    // Recursive Step: n! = n * (n-1)!
+    return num * factorialRecursive(num-1); // Recursive Function
 }
 
-int main() {
+int main()
+{
     int num;
-    printf("Enter a positive integer: ");
+    
+    printf("\t\t\t*** Recursive Factorial***\n\n"); // Title
+
+    printf("Enter Number: ");
     scanf("%d", &num);
-
-    if (num < 0)
-        printf("Factorial is not defined for negative numbers.\n");
-    else
-        printf("Factorial of %d using recursion = %d\n", num, factorialRecursive(num));
-
+    
+    // Corrected: Added the closing double quote for the format string
+    printf("Factorial of %d is %d\n", num, factorialRecursive(num)); // Calling Function
+    
     return 0;
 }
