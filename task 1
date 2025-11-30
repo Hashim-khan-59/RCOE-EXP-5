@@ -1,46 +1,35 @@
 #include<stdio.h>
 
-/**
- * @brief Calculates the factorial of a number iteratively.
- * * @param num The non-negative integer for which to calculate the factorial.
- * @return The factorial of the number.
- */
-int factorialIterative (int num) // Function definition
+int factorialIterative (int num) 
 {
     int prod = 1;
 
-    // Check for edge case of 0! which is 1
     if (num == 0)
     {
         return 1;
     }
     
-    // Iteratively multiply prod by i, from 1 up to num
     for(int i = 1; i <= num; i++)
     {
-        prod = prod * i; // Correct logic: accumulate the product
+        prod = prod * i; 
     }
 
     return prod;
-} // Correctly closing the function
+}
 
 int main()
 {
     int num;
 
-    printf("\t\t\t***Iterative Factorial Function***\n\n"); // Title
-
-    // Corrected printf statement with closing quote and semicolon
+    printf("\t\t\t***Iterative Factorial Function***\n\n");
     printf("Enter Number: "); 
     scanf("%d", &num);
 
-    // Basic input validation for non-negative numbers
     if (num < 0) {
         printf("Factorial is not defined for negative numbers.\n");
     } else {
-        printf("Factorial of %d is %d\n", num, factorialIterative (num)); // Function call
+        printf("Factorial of %d is %d\n", num, factorialIterative (num)); 
     }
     
-    // Corrected return statement
     return 0; 
 }
